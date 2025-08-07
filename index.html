@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vault Creations | Convert Code to Apps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --dark: #0f0c29;
+            --darker: #0a081c;
+            --light: #f0f0ff;
+            --gray: #8a8aaf;
+            --neon-blue: #4cc9f0;
+            --neon-pink: #f72585;
+            --success: #00e676;
+            --warning: #ff9100;
+            --error: #ff5252;
+            --gold: #ffd700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(15, 12, 41, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(90, 70, 255, 0.3);
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            font-size: 1.5rem;
+        }
+        
+        .tabs-container {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem auto 0;
+            order: 3;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(25, 20, 60, 0.7);
+            border: 1px solid rgba(90, 70, 255, 0.3);
+            border-radius: 50px;
+            color: var(--gray);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--light);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 3rem 5% 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(26, 26, 46, 0.2) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Ad Container */
+        .ad-container {
+            background: rgba(25, 20, 60, 0.6);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem auto;
+            text-align: center;
+            border: 1px solid rgba(90, 70, 255, 0.3);
+            max-width: 1200px;
+            min-height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .ad-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            position: absolute;
+            top: 5px;
+            left: 15px;
+        }
+        
+        .ad-placeholder {
+            height: 90px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 0 5% 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin: 2rem 0 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            border-radius: 2px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: rgba(25, 20, 60, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(90, 70, 255, 0.3);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            background: rgba(35, 30, 70, 0.7);
+            border: 1px solid rgba(90, 70, 255, 0.3);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            font-family: 'Exo 2', sans-serif;
+        }
+        
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.4);
+        }
+        
+        .file-upload {
+            border: 2px dashed rgba(90, 70, 255, 0.5);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--neon-blue);
+            background: rgba(76, 201, 240, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Exo 2', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            background: linear-gradient(45deg, var(--neon-blue), var(--secondary));
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, var(--neon-pink), #9d0208);
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, var(--success), #00b248);
+        }
+        
+        /* Code Editor Styles */
+        .editor-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+            border: 1px solid rgba(90, 70, 255, 0.3);
+        }
+        
+        .editor-header {
+            background: rgba(35, 30, 70, 0.7);
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .editor-title {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Auto Step Build Styles */
+        .step-builder {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .pages-panel {
+            flex: 0 0 300px;
+            background: rgba(35, 30, 70, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .page-item {
+            background: rgba(25, 20, 60, 0.8);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .page-item.active {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+        }
+        
+        .page-item:hover {
+            border-color: var(--neon-blue);
+        }
+        
+        .page-actions {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .add-page-btn {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            background: rgba(76, 201, 240, 0.1);
+            border: 1px dashed var(--neon-blue);
+            color: var(--neon-blue);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-page-btn:hover {
+            background: rgba(76, 201, 240, 0.2);
+        }
+        
+        .links-panel {
+            flex: 1;
+            background: rgba(35, 30, 70, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        
+        .link-item {
+            background: rgba(25, 20, 60, 0.8);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(90, 70, 255, 0.3);
+        }
+        
+        .link-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .link-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .link-option {
+            background: rgba(25, 20, 60, 0.8);
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .link-option:hover {
+            border-color: var(--neon-blue);
+        }
+        
+        .link-option.active {
+            border-color: var(--neon-blue);
+            background: rgba(76, 201, 240, 0.1);
+        }
+        
+        /* Preview Section */
+        .preview-container {
+            background: rgba(25, 20, 60, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(90, 70, 255, 0.3);
+            margin: 2rem 0;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .preview-content {
+            background: rgba(10, 8, 28, 0.8);
+            border-radius: 10px;
+            padding: 2rem;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            overflow: hidden;
+        }
+        
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .app-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(10, 8, 28, 0.9);
+            padding: 3rem 5% 2rem;
+            border-top: 1px solid rgba(90, 70, 255, 0.2);
+            margin-top: 3rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(90, 70, 255, 0.2);
+        }
+        
+        /* File List Styles */
+        .file-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .file-item {
+            background: rgba(35, 30, 70, 0.8);
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .file-item i {
+            color: var(--neon-blue);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Animation Effects */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .animate-delay-1 {
+            animation-delay: 0.1s;
+        }
+        
+        .animate-delay-2 {
+            animation-delay: 0.2s;
+        }
+        
+        .animate-delay-3 {
+            animation-delay: 0.3s;
+        }
+        
+        /* Toast Styles */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .toast {
+            background: rgba(25, 20, 60, 0.95);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--neon-blue);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            min-width: 250px;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .toast i {
+            font-size: 1.2rem;
+        }
+        
+        .toast-success {
+            border-left-color: var(--success);
+        }
+        
+        .toast-error {
+            border-left-color: var(--error);
+        }
+        
+        .toast-warning {
+            border-left-color: var(--warning);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .step-builder {
+                flex-direction: column;
+            }
+            
+            .pages-panel {
+                flex: 1;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .tabs-container {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+            }
+            
+            .preview-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Messages Container -->
+    <div id="toastContainer"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-code"></i>
+            AI Vault Creations
+        </div>
+        
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="direct">Direct Conversion</button>
+            <button class="tab-btn" data-tab="auto">Auto Step Build</button>
+        </div>
+    </header>
+    
+    <!-- Top Ad Placement -->
+    <div class="ad-container">
+        <div class="ad-label">Advertisement</div>
+        <div class="ad-placeholder" id="ad1">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '33861d058a6777b91f53aa8423553d1e',
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/33861d058a6777b91f53aa8423553d1e/invoke.js"></script>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="hero">
+        <h1>Convert Code to Working Apps</h1>
+        <p>Transform your code into fully functional applications with AI Vault Creations. Choose between direct conversion or our powerful Auto Step Builder.</p>
+        
+        <!-- Direct Conversion Section -->
+        <section id="directSection" class="section">
+            <h2 class="section-title">Direct Code Conversion</h2>
+            
+            <div class="card animate-fadeIn">
+                <div class="form-group">
+                    <label>Write or paste your code:</label>
+                    <div class="editor-container">
+                        <div class="editor-header">
+                            <div class="editor-title">Write your code here</div>
+                            <div>
+                                <button class="btn btn-secondary" id="clearCodeBtn">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="codeInput" class="form-group" style="height: 300px; width: 100%; padding: 1rem; font-family: monospace;" placeholder="Write your code here or upload files..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Or upload files:</label>
+                    <div class="file-upload" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop your files here</p>
+                        <p>or</p>
+                        <button class="btn btn-secondary">Browse Files</button>
+                        <input type="file" id="fileUpload" multiple>
+                    </div>
+                    
+                    <!-- File list display -->
+                    <div id="fileList" class="file-list"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Select output format:</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+                        <div class="link-option active" data-format="exe">
+                            <i class="fab fa-windows fa-2x"></i>
+                            <span>EXE</span>
+                        </div>
+                        <div class="link-option" data-format="apk">
+                            <i class="fab fa-android fa-2x"></i>
+                            <span>APK</span>
+                        </div>
+                        <div class="link-option" data-format="app">
+                            <i class="fab fa-apple fa-2x"></i>
+                            <span>APP</span>
+                        </div>
+                        <div class="link-option" data-format="zip">
+                            <i class="fas fa-file-archive fa-2x"></i>
+                            <span>ZIP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>App Name: <small>(3-50 characters)</small></label>
+                        <input type="text" id="appName" placeholder="My Awesome App" maxlength="50" minlength="3">
+                        <div id="nameError" style="color: var(--error); font-size: 0.9rem; margin-top: 0.3rem; display: none;">App name must be 3-50 characters</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>App Icon:</label>
+                        <div class="file-upload" style="min-height: auto; padding: 1rem;" id="iconUploadArea">
+                            <i class="fas fa-image"></i>
+                            <p>Upload Icon</p>
+                            <input type="file" id="iconUpload" accept="image/*">
+                        </div>
+                        <div id="iconPreview" style="margin-top: 0.5rem; display: none;">
+                            <small>Icon Preview:</small>
+                            <img id="iconPreviewImg" style="width: 40px; height: 40px; border-radius: 8px; margin-top: 0.5rem;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" id="previewBtn">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button class="btn" id="buildBtn">
+                        <i class="fas fa-cogs"></i> Build App
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Preview Section -->
+            <div class="preview-container" id="previewSection" style="display: none;">
+                <div class="preview-header">
+                    <h3 class="section-title">App Preview</h3>
+                    <button class="btn btn-secondary" id="closePreviewBtn">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+                
+                <div class="preview-content">
+                    <div class="app-icon" id="appIconPreview">
+                        <i class="fas fa-cube" id="defaultIcon"></i>
+                    </div>
+                    <div class="app-name" id="previewAppName">My Awesome App</div>
+                    <p>Your app is ready to be built!</p>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+                    <button class="btn btn-success" id="downloadBtn">
+                        <i class="fas fa-download"></i> Download App
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Auto Step Build Section -->
+        <section id="autoSection" class="section" style="display: none;">
+            <h2 class="section-title">Auto Step Builder</h2>
+            
+            <div class="card animate-fadeIn">
+                <div class="step-builder">
+                    <div class="pages-panel">
+                        <h3 style="margin-bottom: 1.5rem;">Pages</h3>
+                        
+                        <div id="pagesList">
+                            <div class="page-item active" data-page="1">
+                                <div>Page 1</div>
+                                <div class="page-actions">
+                                    <button class="btn btn-secondary link-page-btn" style="padding: 0.2rem 0.5rem;">
+                                        <i class="fas fa-link"></i>
+                                    </button>
+                                    <button class="btn btn-danger delete-page-btn" style="padding: 0.2rem 0.5rem;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="page-item" data-page="2">
+                                <div>Page 2</div>
+                                <div class="page-actions">
+                                    <button class="btn btn-secondary link-page-btn" style="padding: 0.2rem 0.5rem;">
+                                        <i class="fas fa-link"></i>
+                                    </button>
+                                    <button class="btn btn-danger delete-page-btn" style="padding: 0.2rem 0.5rem;">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="add-page-btn" id="addPageBtn">
+                            <i class="fas fa-plus"></i> Add New Page
+                        </button>
+                    </div>
+                    
+                    <div class="links-panel">
+                        <h3 style="margin-bottom: 1.5rem;">Page Code</h3>
+                        
+                        <div class="form-group">
+                            <label>Code for Page <span id="currentPageNum">1</span>:</label>
+                            <textarea id="pageCode" class="form-group" style="height: 300px; width: 100%; padding: 1rem; font-family: monospace;" placeholder="Enter code for this page..."></textarea>
+                        </div>
+                        
+                        <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">Page Linking</h3>
+                        
+                        <div class="link-item">
+                            <div class="link-header">
+                                <div>Link Pages</div>
+                                <button class="btn btn-secondary" id="addLinkBtn">
+                                    <i class="fas fa-plus"></i> Add Link
+                                </button>
+                            </div>
+                            
+                            <div id="linksContainer">
+                                <div class="link-form" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                    <div class="form-group">
+                                        <label>From Page:</label>
+                                        <select>
+                                            <option>Page 1</option>
+                                            <option>Page 2</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>To Page:</label>
+                                        <select>
+                                            <option>Page 2</option>
+                                            <option>Page 1</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Condition:</label>
+                                        <select>
+                                            <option>Normal</option>
+                                            <option>True</option>
+                                            <option>False</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="link-options" style="margin-top: 1.5rem;">
+                                <div class="link-option active">
+                                    <i class="fas fa-sync-alt fa-2x"></i>
+                                    <span>Normal Work</span>
+                                    <small>Link works every time</small>
+                                </div>
+                                <div class="link-option">
+                                    <i class="fas fa-history fa-2x"></i>
+                                    <span>One Time Work</span>
+                                    <small>Link works only once</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                    <button class="btn btn-secondary" id="prevStepBtn">
+                        <i class="fas fa-arrow-left"></i> Previous Step
+                    </button>
+                    <button class="btn" id="autoBuildBtn">
+                        <i class="fas fa-cogs"></i> Build App
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <!-- Bottom Ad Placement -->
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-placeholder" id="ad2">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : 'b25c31c8d597349d40d128405c11f278',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="//www.highperformanceformat.com/b25c31c8d597349d40d128405c11f278/invoke.js"></script>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 AI Vault Creations. All rights reserved.
+        </div>
+    </footer>
+    
+    <script>
+        // DOM Elements
+        const directTab = document.querySelector('[data-tab="direct"]');
+        const autoTab = document.querySelector('[data-tab="auto"]');
+        const directSection = document.getElementById('directSection');
+        const autoSection = document.getElementById('autoSection');
+        const previewBtn = document.getElementById('previewBtn');
+        const closePreviewBtn = document.getElementById('closePreviewBtn');
+        const previewSection = document.getElementById('previewSection');
+        const buildBtn = document.getElementById('buildBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const appNameInput = document.getElementById('appName');
+        const nameError = document.getElementById('nameError');
+        const previewAppName = document.getElementById('previewAppName');
+        const addPageBtn = document.getElementById('addPageBtn');
+        const pagesList = document.getElementById('pagesList');
+        const currentPageNum = document.getElementById('currentPageNum');
+        const pageCode = document.getElementById('pageCode');
+        const addLinkBtn = document.getElementById('addLinkBtn');
+        const linksContainer = document.getElementById('linksContainer');
+        const autoBuildBtn = document.getElementById('autoBuildBtn');
+        const prevStepBtn = document.getElementById('prevStepBtn');
+        const toastContainer = document.getElementById('toastContainer');
+        const clearCodeBtn = document.getElementById('clearCodeBtn');
+        const codeInput = document.getElementById('codeInput');
+        const fileUpload = document.getElementById('fileUpload');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileList = document.getElementById('fileList');
+        const iconUpload = document.getElementById('iconUpload');
+        const iconUploadArea = document.getElementById('iconUploadArea');
+        const iconPreview = document.getElementById('iconPreview');
+        const iconPreviewImg = document.getElementById('iconPreviewImg');
+        const appIconPreview = document.getElementById('appIconPreview');
+        const defaultIcon = document.getElementById('defaultIcon');
+        const formatOptions = document.querySelectorAll('.link-option[data-format]');
+        
+        // State variables
+        let currentPage = 1;
+        let appIcon = null;
+        let selectedFormat = "exe";
+        let autoStepAppName = "Auto Step App";
+        let autoStepAppIcon = null;
+        let autoStepPages = [
+            { id: 1, name: "Page 1", code: "// Code for Page 1\n\nfunction page1() {\n    // Your code here\n}" },
+            { id: 2, name: "Page 2", code: "// Code for Page 2\n\nfunction page2() {\n    // Your code here\n}" }
+        ];
+        let autoStepLinks = [];
+        let uploadedFiles = [];
+        let building = false;
+
+        // Tab switching
+        directTab.addEventListener('click', () => {
+            directTab.classList.add('active');
+            autoTab.classList.remove('active');
+            directSection.style.display = 'block';
+            autoSection.style.display = 'none';
+        });
+        
+        autoTab.addEventListener('click', () => {
+            autoTab.classList.add('active');
+            directTab.classList.remove('active');
+            autoSection.style.display = 'block';
+            directSection.style.display = 'none';
+        });
+        
+        // Format selection
+        formatOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.link-option[data-format]').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                option.classList.add('active');
+                selectedFormat = option.dataset.format;
+            });
+        });
+        
+        // Preview functionality
+        previewBtn.addEventListener('click', () => {
+            // Validate app name
+            if (!validateAppName()) {
+                return;
+            }
+            
+            previewAppName.textContent = appNameInput.value || 'My Awesome App';
+            previewSection.style.display = 'block';
+            
+            // Scroll to preview
+            previewSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        closePreviewBtn.addEventListener('click', () => {
+            previewSection.style.display = 'none';
+        });
+        
+        // Build app functionality
+        buildBtn.addEventListener('click', () => {
+            // Validate app name
+            if (!validateAppName()) {
+                return;
+            }
+            
+            if (!codeInput.value && uploadedFiles.length === 0) {
+                showToast('Please enter some code or upload files', 'error');
+                return;
+            }
+            
+            previewSection.style.display = 'block';
+            downloadBtn.style.display = 'none';
+            
+            // Show loading state
+            buildBtn.innerHTML = '<span class="spinner"></span> Building...';
+            buildBtn.disabled = true;
+            building = true;
+            
+            // Simulate build process
+            setTimeout(() => {
+                showToast('App built successfully!', 'success');
+                downloadBtn.style.display = 'inline-flex';
+                
+                // Reset button
+                buildBtn.innerHTML = '<i class="fas fa-cogs"></i> Build App';
+                buildBtn.disabled = false;
+                building = false;
+            }, 3000);
+        });
+        
+        // Download app functionality
+        downloadBtn.addEventListener('click', () => {
+            // Show loading state
+            downloadBtn.innerHTML = '<span class="spinner"></span> Downloading...';
+            downloadBtn.disabled = true;
+            
+            // Simulate download
+            setTimeout(() => {
+                showToast('Download completed!', 'success');
+                
+                // Create and trigger download
+                const blob = new Blob(['Your app download content would be here'], {type: 'application/octet-stream'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${appNameInput.value || 'app'}.${selectedFormat}`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // Reset button
+                downloadBtn.innerHTML = '<i class="fas fa-download"></i> Download App';
+                downloadBtn.disabled = false;
+            }, 2000);
+        });
+        
+        // Add new page
+        addPageBtn.addEventListener('click', () => {
+            const pageCount = document.querySelectorAll('.page-item').length + 1;
+            const newPage = document.createElement('div');
+            newPage.className = 'page-item';
+            newPage.dataset.page = pageCount;
+            newPage.innerHTML = `
+                <div>Page ${pageCount}</div>
+                <div class="page-actions">
+                    <button class="btn btn-secondary link-page-btn" style="padding: 0.2rem 0.5rem;">
+                        <i class="fas fa-link"></i>
+                    </button>
+                    <button class="btn btn-danger delete-page-btn" style="padding: 0.2rem 0.5rem;">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+            
+            pagesList.appendChild(newPage);
+            
+            // Add to state
+            autoStepPages.push({
+                id: pageCount,
+                name: `Page ${pageCount}`,
+                code: `// Code for Page ${pageCount}\n\nfunction page${pageCount}() {\n    // Your code here\n}`
+            });
+            
+            showToast(`Page ${pageCount} added`, 'success');
+            
+            // Add event listeners for the new buttons
+            newPage.querySelector('.link-page-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                showToast(`Linking for Page ${pageCount}`, 'success');
+            });
+            
+            newPage.querySelector('.delete-page-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (document.querySelectorAll('.page-item').length > 1) {
+                    newPage.remove();
+                    // Remove from state
+                    autoStepPages = autoStepPages.filter(page => page.id !== pageCount);
+                    showToast(`Page ${pageCount} deleted`, 'warning');
+                    
+                    // Select the first page if we deleted the active one
+                    if (parseInt(newPage.dataset.page) === currentPage) {
+                        const firstPage = document.querySelector('.page-item');
+                        if (firstPage) {
+                            firstPage.classList.add('active');
+                            currentPage = parseInt(firstPage.dataset.page);
+                            currentPageNum.textContent = currentPage;
+                            const pageData = autoStepPages.find(p => p.id === currentPage);
+                            pageCode.value = pageData ? pageData.code : "";
+                        }
+                    }
+                } else {
+                    showToast('You need at least one page', 'error');
+                }
+            });
+            
+            // Page selection
+            newPage.addEventListener('click', () => {
+                document.querySelectorAll('.page-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                newPage.classList.add('active');
+                currentPage = pageCount;
+                currentPageNum.textContent = pageCount;
+                const pageData = autoStepPages.find(p => p.id === pageCount);
+                pageCode.value = pageData ? pageData.code : "";
+            });
+        });
+        
+        // Page selection
+        document.querySelectorAll('.page-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Save current page code to state
+                const currentPageData = autoStepPages.find(p => p.id === currentPage);
+                if (currentPageData) {
+                    currentPageData.code = pageCode.value;
+                }
+                
+                document.querySelectorAll('.page-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                item.classList.add('active');
+                currentPage = parseInt(item.dataset.page);
+                currentPageNum.textContent = currentPage;
+                const pageData = autoStepPages.find(p => p.id === currentPage);
+                pageCode.value = pageData ? pageData.code : "";
+            });
+            
+            // Add event listeners for the buttons
+            item.querySelector('.link-page-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                showToast(`Linking for Page ${item.dataset.page}`, 'success');
+            });
+            
+            item.querySelector('.delete-page-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (document.querySelectorAll('.page-item').length > 1) {
+                    const pageId = parseInt(item.dataset.page);
+                    item.remove();
+                    // Remove from state
+                    autoStepPages = autoStepPages.filter(page => page.id !== pageId);
+                    showToast(`Page ${pageId} deleted`, 'warning');
+                    
+                    // Select the first page if we deleted the active one
+                    if (pageId === currentPage) {
+                        const firstPage = document.querySelector('.page-item');
+                        if (firstPage) {
+                            firstPage.classList.add('active');
+                            currentPage = parseInt(firstPage.dataset.page);
+                            currentPageNum.textContent = currentPage;
+                            const pageData = autoStepPages.find(p => p.id === currentPage);
+                            pageCode.value = pageData ? pageData.code : "";
+                        }
+                    }
+                } else {
+                    showToast('You need at least one page', 'error');
+                }
+            });
+        });
+        
+        // Save page code when leaving textarea
+        pageCode.addEventListener('blur', () => {
+            const currentPageData = autoStepPages.find(p => p.id === currentPage);
+            if (currentPageData) {
+                currentPageData.code = pageCode.value;
+            }
+        });
+        
+        // Link option selection
+        document.querySelectorAll('.link-option').forEach(option => {
+            option.addEventListener('click', () => {
+                if (option.classList.contains('active')) return;
+                
+                document.querySelectorAll('.link-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                option.classList.add('active');
+            });
+        });
+        
+        // Add new link form
+        addLinkBtn.addEventListener('click', () => {
+            const linkForm = document.createElement('div');
+            linkForm.className = 'link-form';
+            linkForm.style.display = 'grid';
+            linkForm.style.gridTemplateColumns = '1fr 1fr 1fr';
+            linkForm.style.gap = '1rem';
+            linkForm.style.marginBottom = '1rem';
+            
+            linkForm.innerHTML = `
+                <div class="form-group">
+                    <label>From Page:</label>
+                    <select>
+                        ${autoStepPages.map(page => `<option>Page ${page.id}</option>`).join('')}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>To Page:</label>
+                    <select>
+                        ${autoStepPages.map(page => `<option>Page ${page.id}</option>`).join('')}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Condition:</label>
+                    <select>
+                        <option>Normal</option>
+                        <option>True</option>
+                        <option>False</option>
+                    </select>
+                </div>
+            `;
+            
+            linksContainer.appendChild(linkForm);
+        });
+        
+        // Build app from Auto Step
+        autoBuildBtn.addEventListener('click', () => {
+            if (autoStepPages.length === 0) {
+                showToast('Please add at least one page', 'error');
+                return;
+            }
+            
+            // Show loading state
+            autoBuildBtn.innerHTML = '<span class="spinner"></span> Building...';
+            autoBuildBtn.disabled = true;
+            building = true;
+            
+            showToast('Auto Step app building started!', 'success');
+            
+            // Simulate build process
+            setTimeout(() => {
+                showToast('Auto Step app built successfully!', 'success');
+                
+                // Show preview for Auto Step app
+                previewAppName.textContent = "Auto Step App";
+                previewSection.style.display = 'block';
+                downloadBtn.style.display = 'inline-flex';
+                previewSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Reset button
+                autoBuildBtn.innerHTML = '<i class="fas fa-cogs"></i> Build App';
+                autoBuildBtn.disabled = false;
+                building = false;
+            }, 3000);
+        });
+        
+        // Clear code editor
+        clearCodeBtn.addEventListener('click', () => {
+            codeInput.value = '';
+            showToast('Code editor cleared', 'success');
+        });
+        
+        // File upload handling
+        fileUpload.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                uploadedFiles = Array.from(e.target.files);
+                showToast(`${e.target.files.length} file(s) selected`, 'success');
+                updateFileList();
+            }
+        });
+        
+        function updateFileList() {
+            fileList.innerHTML = '';
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <i class="fas fa-file-code"></i>
+                    <span>${file.name}</span>
+                    <button class="btn btn-danger" style="padding: 0.2rem 0.5rem; margin-left: 0.5rem;" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+            
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.file-item button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.closest('button').dataset.index);
+                    uploadedFiles.splice(index, 1);
+                    updateFileList();
+                    showToast('File removed', 'warning');
+                });
+            });
+        }
+        
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'var(--neon-blue)';
+            fileUploadArea.style.backgroundColor = 'rgba(76, 201, 240, 0.1)';
+        });
+        
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.style.borderColor = 'rgba(90, 70, 255, 0.5)';
+            fileUploadArea.style.backgroundColor = '';
+        });
+        
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'rgba(90, 70, 255, 0.5)';
+            fileUploadArea.style.backgroundColor = '';
+            
+            if (e.dataTransfer.files.length > 0) {
+                uploadedFiles = Array.from(e.dataTransfer.files);
+                showToast(`${e.dataTransfer.files.length} file(s) uploaded`, 'success');
+                updateFileList();
+            }
+        });
+        
+        // App icon upload
+        iconUpload.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        appIcon = event.target.result;
+                        
+                        // Show preview
+                        iconPreview.style.display = 'block';
+                        iconPreviewImg.src = appIcon;
+                        
+                        // Update app preview
+                        defaultIcon.style.display = 'none';
+                        appIconPreview.innerHTML = `<img src="${appIcon}" alt="App Icon">`;
+                        
+                        showToast('App icon uploaded', 'success');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    showToast('Please select an image file', 'error');
+                }
+            }
+        });
+        
+        // Validate app name
+        function validateAppName() {
+            const name = appNameInput.value;
+            if (name.length < 3 || name.length > 50) {
+                nameError.style.display = 'block';
+                showToast('App name must be 3-50 characters', 'error');
+                return false;
+            }
+            nameError.style.display = 'none';
+            return true;
+        }
+        
+        // Show toast message
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-exclamation-triangle'}"></i>
+                ${message}
+            `;
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial page code
+            pageCode.value = autoStepPages[0].code;
+            
+            // Add animation to elements
+            const animatedElements = document.querySelectorAll('.card, .section-title');
+            animatedElements.forEach((el, index) => {
+                el.classList.add('animate-fadeIn');
+                el.classList.add(`animate-delay-${index % 4}`);
+            });
+            
+            // Set app name validation
+            appNameInput.addEventListener('input', () => {
+                if (appNameInput.value.length >= 3 && appNameInput.value.length <= 50) {
+                    nameError.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
